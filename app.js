@@ -105,14 +105,142 @@
     orgIgRow.hidden = false;
   }
 
-  // --- 2. Interactive Blurry vs. Clear Vision Slider ---
+  // --- 2. Interactive Optical Vision Simulator (Blurry vs. Clear) ---
+  const visionStage = document.getElementById("vision-stage");
+  const blurrySceneEl = document.getElementById("vision-blurry-scene");
+  const clearSceneEl = document.getElementById("vision-clear-scene");
+  const blurryAcuityEl = document.getElementById("blurry-acuity");
+  const visionCaptionEl = document.getElementById("vision-caption");
   const slider = document.getElementById("vision-slider");
   const clearLayer = document.getElementById("vision-clear-layer");
   const divider = document.getElementById("vision-divider");
   const modeButtons = document.querySelectorAll(".mode-pill");
+  const sceneButtons = document.querySelectorAll(".vision-chip[data-scene]");
+  const rxButtons = document.querySelectorAll(".vision-chip[data-rx]");
 
-  function setVisionSplit(percent) {
+  const VISION_SCENES = {
+    classroom: `
+      <div class="scene-classroom">
+        <div class="chalkboard-top">
+          <span>Class 8B • Geometry</span>
+          <span>14 Dec • Period 2</span>
+        </div>
+        <div class="chalkboard-body">
+          <div>
+            <p class="chalk-equation">a² + b² = c²</p>
+            <p class="chalk-note">Find hypotenuse c when a = 6 cm, b = 8 cm.</p>
+            <p class="chalk-sub">Homework: Ch. 4 • Ex. 4.2 (Q1–8)</p>
+          </div>
+          <svg class="chalk-diagram" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+            <path d="M22 72 L22 18 L98 72 Z" stroke="#fef9c3" stroke-width="2.4" stroke-linejoin="round" />
+            <rect x="22" y="60" width="12" height="12" stroke="#99f6e4" stroke-width="1.6" />
+            <text x="10" y="48" fill="#ffffff" font-size="11" font-weight="700">a</text>
+            <text x="58" y="85" fill="#ffffff" font-size="11" font-weight="700">b</text>
+            <text x="64" y="40" fill="#fef08a" font-size="11" font-weight="700">c</text>
+          </svg>
+        </div>
+      </div>
+    `,
+    reading: `
+      <div class="scene-reading">
+        <div class="book-page">
+          <div class="book-header">
+            <span>Science Workbook</span>
+            <span>Page 42</span>
+          </div>
+          <p class="book-title">2.4 How Lenses Focus Light</p>
+          <p class="book-paragraph">
+            A corrective lens bends incoming light rays so they converge sharply on the retina instead of in front of it.
+          </p>
+          <p class="book-question">
+            Q3. Measure the focal length (f) of a -2.50 D concave lens.
+          </p>
+        </div>
+      </div>
+    `,
+    commute: `
+      <div class="scene-commute">
+        <span class="headlight-glow headlight-left"></span>
+        <span class="headlight-glow headlight-right"></span>
+        <div class="road-sign">
+          <div class="road-sign-row">
+            <span>↑ Chennai Central</span>
+            <span>12 km</span>
+          </div>
+          <div class="road-sign-row">
+            <span>→ Adyar / VHS</span>
+            <span>4.5 km</span>
+          </div>
+          <span class="road-sign-sub">School Zone • 30 km/h</span>
+        </div>
+      </div>
+    `,
+  };
+
+  const RX_PROFILES = {
+    myopia: {
+      acuity: "20/200",
+      label: "Moderate Myopia (-3.50 D)",
+      notes: {
+        classroom: "Distant chalkboards blur into unreadable smudges without glasses.",
+        reading: "Fine print requires squinting and leaning inches away from the page.",
+        commute: "Street signs and bus numbers become illegible from across the road.",
+      },
+    },
+    astigmatism: {
+      acuity: "20/100",
+      label: "Astigmatism (-2.00 DC)",
+      notes: {
+        classroom: "Uneven corneal curvature smears chalk lines and creates double-edge ghosting.",
+        reading: "Letters shadow and stretch sideways, causing rapid eye strain.",
+        commute: "Lights streak and road sign lettering ghosts horizontally at dusk.",
+      },
+    },
+    severe: {
+      acuity: "20/400",
+      label: "Severe Myopia (-6.00 D)",
+      notes: {
+        classroom: "Even large equations vanish completely without properly matched lenses.",
+        reading: "Text dissolves into soft halos; 1 donated pair restores full independence.",
+        commute: "Everything beyond arm's length loses shape, contrast, and safe detail.",
+      },
+    },
+  };
+
+  let currentScene = "classroom";
+  let currentRx = "myopia";
+  let animTimer = null;
+
+  function renderVisionContent() {
+    const html = VISION_SCENES[currentScene] || VISION_SCENES.classroom;
+    if (blurrySceneEl) blurrySceneEl.innerHTML = html;
+    if (clearSceneEl) clearSceneEl.innerHTML = html;
+
+    if (visionStage) {
+      visionStage.setAttribute("data-scene", currentScene);
+      visionStage.setAttribute("data-rx", currentRx);
+    }
+
+    const profile = RX_PROFILES[currentRx] || RX_PROFILES.myopia;
+    if (blurryAcuityEl) blurryAcuityEl.textContent = profile.acuity;
+    if (visionCaptionEl) {
+      const note = profile.notes[currentScene] || profile.notes.classroom;
+      visionCaptionEl.innerHTML = `<strong>${profile.label}:</strong> ${note}`;
+    }
+  }
+
+  function setVisionSplit(percent, animate = false) {
     const clamped = Math.max(0, Math.min(100, Number(percent)));
+    if (visionStage) {
+      if (animate) {
+        visionStage.classList.add("is-animating");
+        clearTimeout(animTimer);
+        animTimer = setTimeout(() => visionStage.classList.remove("is-animating"), 300);
+      } else {
+        visionStage.classList.remove("is-animating");
+      }
+    }
+
     if (clearLayer) {
       clearLayer.style.clipPath = `inset(0 0 0 ${clamped}%)`;
     }
@@ -124,21 +252,43 @@
     }
     modeButtons.forEach((btn) => {
       const target = Number(btn.getAttribute("data-vision"));
-      btn.classList.toggle("is-active", Math.abs(target - clamped) <= 12);
+      btn.classList.toggle("is-active", Math.abs(target - clamped) <= 15);
     });
   }
 
+  renderVisionContent();
+
   if (slider) {
-    setVisionSplit(slider.value || 38);
+    setVisionSplit(slider.value || 50, false);
     slider.addEventListener("input", (e) => {
-      setVisionSplit(e.target.value);
+      setVisionSplit(e.target.value, false);
     });
   }
 
   modeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const val = btn.getAttribute("data-vision");
-      if (val !== null) setVisionSplit(val);
+      if (val !== null) setVisionSplit(val, true);
+    });
+  });
+
+  sceneButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const scene = btn.getAttribute("data-scene");
+      if (!scene || !VISION_SCENES[scene]) return;
+      currentScene = scene;
+      sceneButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderVisionContent();
+    });
+  });
+
+  rxButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const rx = btn.getAttribute("data-rx");
+      if (!rx || !RX_PROFILES[rx]) return;
+      currentRx = rx;
+      rxButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderVisionContent();
     });
   });
 

@@ -206,47 +206,72 @@
         <!-- Interactive Blurry Vision vs. Clear Vision Visual Hook -->
         <div class="hero-visual">
           <div class="vision-card" id="vision-card">
+            <!-- SVG Optical Refraction Filters (Myopia, Astigmatism, Severe Myopia) -->
+            <svg class="vision-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+              <defs>
+                <!-- Myopia (-3.50 D): Isotropic defocus + slight contrast softening -->
+                <filter id="optical-myopia" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="4.4 4.4" result="blur" />
+                  <feComponentTransfer in="blur" result="soft">
+                    <feFuncR type="linear" slope="0.92" intercept="0.03" />
+                    <feFuncG type="linear" slope="0.92" intercept="0.03" />
+                    <feFuncB type="linear" slope="0.92" intercept="0.03" />
+                  </feComponentTransfer>
+                </filter>
+
+                <!-- Astigmatism (-2.00 DC x 35°): Directional smear + double-edge ghosting -->
+                <filter id="optical-astigmatism" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="6.2 1.35" result="streak" />
+                  <feOffset in="streak" dx="3" dy="-2" result="ghost" />
+                  <feComponentTransfer in="ghost" result="ghostDim">
+                    <feFuncA type="linear" slope="0.45" />
+                  </feComponentTransfer>
+                  <feMerge>
+                    <feMergeNode in="streak" />
+                    <feMergeNode in="ghostDim" />
+                  </feMerge>
+                </filter>
+
+                <!-- Severe Myopia (-6.00 D): Heavy defocus + halation -->
+                <filter id="optical-severe" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="7.5 7.5" result="heavyBlur" />
+                  <feComponentTransfer in="heavyBlur">
+                    <feFuncR type="linear" slope="0.86" intercept="0.05" />
+                    <feFuncG type="linear" slope="0.86" intercept="0.05" />
+                    <feFuncB type="linear" slope="0.86" intercept="0.05" />
+                  </feComponentTransfer>
+                </filter>
+              </defs>
+            </svg>
+
             <div class="vision-card-header">
-              <span class="vision-card-label">Interactive Lens Preview</span>
+              <span class="vision-card-label">Optical Vision Simulator</span>
               <div class="vision-mode-pills" role="group" aria-label="Quick vision toggle">
-                <button type="button" class="mode-pill" data-vision="85">Blurry</button>
-                <button type="button" class="mode-pill is-active" data-vision="38">Compare</button>
-                <button type="button" class="mode-pill" data-vision="10">Clear</button>
+                <button type="button" class="mode-pill" data-vision="100">Blurry</button>
+                <button type="button" class="mode-pill is-active" data-vision="50">50 / 50</button>
+                <button type="button" class="mode-pill" data-vision="0">Clear</button>
               </div>
             </div>
 
-            <div class="vision-stage" id="vision-stage">
-              <!-- Blurry Base Layer -->
+            <div class="vision-stage" id="vision-stage" data-rx="myopia" data-scene="classroom">
+              <!-- Blurry Base Layer (Uncorrected Vision) -->
               <div class="vision-layer vision-blurry" aria-hidden="true">
-                <div class="board-scene">
-                  <div class="board-chalk-badge">Classroom Board</div>
-                  <p class="board-equation">a² + b² = c²</p>
-                  <p class="board-note">Read Chapter 4 • Questions 1–8 for tomorrow</p>
-                  <div class="board-lines">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                </div>
-                <span class="scene-tag scene-tag-left">Without Glasses</span>
+                <div class="vision-scene-content" id="vision-blurry-scene"></div>
+                <span class="scene-tag scene-tag-left">
+                  Without Glasses <span class="acuity-pill" id="blurry-acuity">20/200</span>
+                </span>
               </div>
 
-              <!-- Clear Revealed Layer -->
+              <!-- Clear Revealed Layer (Corrected 20/20 Vision) -->
               <div class="vision-layer vision-clear" id="vision-clear-layer">
-                <div class="board-scene board-scene-clear">
-                  <div class="board-chalk-badge board-badge-clear">With Your Old Frames</div>
-                  <p class="board-equation">a² + b² = c²</p>
-                  <p class="board-note">Read Chapter 4 • Questions 1–8 for tomorrow</p>
-                  <div class="board-lines">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                </div>
-                <span class="scene-tag scene-tag-right">Clear Vision</span>
+                <div class="vision-scene-content" id="vision-clear-scene"></div>
+                <div class="lens-sheen" aria-hidden="true"></div>
+                <span class="scene-tag scene-tag-right">
+                  With Glasses <span class="acuity-pill acuity-pill-clear">20/20</span>
+                </span>
               </div>
 
-              <!-- Divider Handle -->
+              <!-- Lens Divider Handle -->
               <div class="vision-divider" id="vision-divider" aria-hidden="true">
                 <span class="vision-handle">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -268,13 +293,27 @@
                 class="vision-range-input"
                 min="0"
                 max="100"
-                value="38"
-                aria-label="Slide to compare blurry vision without glasses versus clear vision with donated glasses"
+                value="50"
+                aria-label="Slide to compare blurry vision without glasses versus clear 20/20 vision with donated glasses"
               />
             </div>
 
-            <p class="vision-caption">
-              Drag the lens divider to see what <strong>1 pair of unused glasses</strong> restores for a student or worker.
+            <!-- Scene & Prescription Controls -->
+            <div class="vision-controls-row">
+              <div class="vision-control-group" role="group" aria-label="Select real-world scene">
+                <button type="button" class="vision-chip is-active" data-scene="classroom">Classroom</button>
+                <button type="button" class="vision-chip" data-scene="reading">Textbook</button>
+                <button type="button" class="vision-chip" data-scene="commute">Road Sign</button>
+              </div>
+              <div class="vision-control-group" role="group" aria-label="Select refractive error">
+                <button type="button" class="vision-chip is-active" data-rx="myopia">-3.50 D</button>
+                <button type="button" class="vision-chip" data-rx="astigmatism">Astigmatism</button>
+                <button type="button" class="vision-chip" data-rx="severe">-6.00 D</button>
+              </div>
+            </div>
+
+            <p class="vision-caption" id="vision-caption">
+              <strong>Moderate Myopia (-3.50 D):</strong> Distant chalkboards blur into unreadable smudges without glasses.
             </p>
           </div>
         </div>
