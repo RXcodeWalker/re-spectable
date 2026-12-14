@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =========================================================================
+       PROJECT RE-SPECTABLE — QUICK CONFIG (UPDATE EVERY 3–4 DAYS HERE)
+       Edit the numbers, dates, or box locations below without touching HTML/CSS.
+       ========================================================================= -->
+  <script id="drive-config">
+    const CURRENT_COUNT = 0;
+
+    window.DRIVE_CONFIG = {
+      currentGlassesCount: CURRENT_COUNT,
+      goalGlassesCount: 300,
+      moderateGoalCount: 480,
+      communityGoalRange: "500–600+",
+      studentBodySize: 1200,
+      driveStatus: "Active Now",
+      lastUpdated: "Updated every 3–4 days",
+      driveDates: "2-Week Campus Drive • Mon–Fri (School Hours)",
+      siteDomain: "respectable.beyondthebasics.me",
+      boxLocations: [
+        {
+          boxLabel: "Box 1",
+          location: "School Reception",
+          detail: "Main ground-floor entrance desk — easy drop-off on arrival."
+        },
+        {
+          boxLabel: "Box 2",
+          location: "School Library",
+          detail: "Near the check-in counter — drop frames between classes."
+        },
+        {
+          boxLabel: "Box 3",
+          location: "Main Corridor / Cafeteria",
+          detail: "Beside the student notice board — high-visibility QR station."
+        }
+      ],
+      organizer: {
+        name: "Om Jhamvar",
+        role: "IBDP1 Student Lead • CAS Initiative",
+        phoneDisplay: "+91 98337 67487",
+        phoneHref: "+919833767487",
+        whatsappNumber: "919833767487",
+        email: "", // Optional: e.g. "respectable@beyondthebasics.me"
+        instagramHandle: "" // Optional: e.g. "@projectrespectable"
+      }
+    };
+  </script>
+
+  <title>Project Re-Spectable • Podar International School Eyewear Drive</title>
+  <meta
+    name="description"
+    content="Turn your hindsight into someone else's foresight. Donate unused eyeglasses at Podar International School for medical matching at Voluntary Health Service (VHS), Chennai."
+  />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Project Re-Spectable • Podar International School" />
+  <meta
+    property="og:description"
+    content="Your old glasses can change a life. Drop unused frames in any campus collection box — medically matched by VHS Chennai."
+  />
+  <meta property="og:url" content="https://respectable.beyondthebasics.me" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <!-- Skip Link for Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Project Re-Spectable Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10.5" cy="12" r="7" stroke="#0D9488" stroke-width="2.6" />
+            <circle cx="29.5" cy="12" r="7" stroke="#F59E0B" stroke-width="2.6" />
+            <path d="M17.5 11C18.8 9.4 21.2 9.4 22.5 11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M3.5 10.5L1 8.5" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M36.5 10.5L39 8.5" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Project Re-Spectable</span>
+          <span class="brand-sub">Podar International School</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#impact">Impact</a>
+        <a href="#why">Why It Matters</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#drop-off">Drop Off</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn-share-subtle"
+          id="header-share-btn"
+          aria-label="Share this page"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M18 8a3 3 0 1 0-2.83-4H15a3 3 0 0 0 .17 1L8.91 8.7a3 3 0 0 0-1.91-.7 3 3 0 1 0 1.91 5.3l6.26 3.7A3 3 0 1 0 16 15.3l-6.26-3.7c.17-.37.26-.78.26-1.2 0-.42-.09-.83-.26-1.2L16 5.5c.52.32 1.14.5 1.8.5Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span>Share</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#impact">Live Collection Meter</a>
+      <a href="#why">Why It Matters</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#drop-off">Where to Drop Off</a>
+      <a href="#about">Who We Are</a>
+      <a href="#share" class="mobile-nav-cta">Share on WhatsApp</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Podar International School Chapter • Student-Led CAS Drive</span>
+          </div>
+
+          <h1 class="hero-title">Your Old Glasses Can Change a Life.</h1>
+
+          <p class="hero-subtitle">
+            Turn your hindsight into someone else's foresight. Donate your unused spectacles right here at
+            <strong>Podar International School</strong>.
+          </p>
+
+          <p class="hero-tagline">
+            <span>"Old frames on new faces."</span>
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#drop-off" class="btn btn-primary">
+              <span>Where to Drop Off</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 5v14m0 0-6-6m6 6 6-6"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a href="#impact" class="btn btn-secondary">
+              <span>See Our Impact</span>
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <span class="trust-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Medically matched by VHS Chennai
+            </span>
+            <span class="trust-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              30-second campus drop-off
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Blurry Vision vs. Clear Vision Visual Hook -->
+        <div class="hero-visual">
+          <div class="vision-card" id="vision-card">
+            <div class="vision-card-header">
+              <span class="vision-card-label">Interactive Lens Preview</span>
+              <div class="vision-mode-pills" role="group" aria-label="Quick vision toggle">
+                <button type="button" class="mode-pill" data-vision="85">Blurry</button>
+                <button type="button" class="mode-pill is-active" data-vision="38">Compare</button>
+                <button type="button" class="mode-pill" data-vision="10">Clear</button>
+              </div>
+            </div>
+
+            <div class="vision-stage" id="vision-stage">
+              <!-- Blurry Base Layer -->
+              <div class="vision-layer vision-blurry" aria-hidden="true">
+                <div class="board-scene">
+                  <div class="board-chalk-badge">Classroom Board</div>
+                  <p class="board-equation">a² + b² = c²</p>
+                  <p class="board-note">Read Chapter 4 • Questions 1–8 for tomorrow</p>
+                  <div class="board-lines">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+                <span class="scene-tag scene-tag-left">Without Glasses</span>
+              </div>
+
+              <!-- Clear Revealed Layer -->
+              <div class="vision-layer vision-clear" id="vision-clear-layer">
+                <div class="board-scene board-scene-clear">
+                  <div class="board-chalk-badge board-badge-clear">With Your Old Frames</div>
+                  <p class="board-equation">a² + b² = c²</p>
+                  <p class="board-note">Read Chapter 4 • Questions 1–8 for tomorrow</p>
+                  <div class="board-lines">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+                <span class="scene-tag scene-tag-right">Clear Vision</span>
+              </div>
+
+              <!-- Divider Handle -->
+              <div class="vision-divider" id="vision-divider" aria-hidden="true">
+                <span class="vision-handle">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M9 18l-6-6 6-6M15 6l6 6-6 6"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Accessible Range Input Overlay -->
+              <input
+                type="range"
+                id="vision-slider"
+                class="vision-range-input"
+                min="0"
+                max="100"
+                value="38"
+                aria-label="Slide to compare blurry vision without glasses versus clear vision with donated glasses"
+              />
+            </div>
+
+            <p class="vision-caption">
+              Drag the lens divider to see what <strong>1 pair of unused glasses</strong> restores for a student or worker.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE COLLECTION METER -->
+    <section class="section meter-section" id="impact">
+      <div class="container">
+        <div class="meter-card">
+          <div class="meter-top">
+            <div class="meter-heading-group">
+              <span class="section-eyebrow">Live Collection Meter</span>
+              <h2 class="meter-title">
+                <span id="meter-current" class="meter-count-num">0</span>
+                <span class="meter-slash">/</span>
+                <span id="meter-goal" class="meter-goal-num">300</span>
+                <span class="meter-unit">Pairs Collected</span>
+              </h2>
+              <p class="meter-sublabel" id="meter-sublabel">
+                Our School Goal: 300+ Pairs — Just 25% of our 1,200 students donating 1 pair!
+              </p>
+            </div>
+
+            <div class="meter-pct-badge" aria-live="polite">
+              <span id="meter-percent">0%</span>
+              <span class="pct-caption">of school goal</span>
+            </div>
+          </div>
+
+          <!-- Progress Track -->
+          <div class="progress-wrapper">
+            <div
+              class="progress-track"
+              role="progressbar"
+              id="meter-progressbar"
+              aria-valuemin="0"
+              aria-valuemax="300"
+              aria-valuenow="0"
+              aria-label="Pairs of glasses collected toward the 300-pair school goal"
+            >
+              <div class="progress-fill" id="meter-progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-scale">
+              <span>0 pairs</span>
+              <span id="progress-encouragement">Every single pair counts — be among the first!</span>
+              <span id="meter-scale-max">300 pairs</span>
+            </div>
+          </div>
+
+          <!-- Secondary Milestone Breakdown -->
+          <div class="milestones-grid" aria-label="Collection milestones">
+            <div class="milestone-item milestone-primary">
+              <div class="milestone-badge">25% Participation</div>
+              <div class="milestone-label">Conservative Goal</div>
+              <div class="milestone-value">300 pairs</div>
+            </div>
+            <div class="milestone-item">
+              <div class="milestone-badge">40% Participation</div>
+              <div class="milestone-label">Moderate Goal</div>
+              <div class="milestone-value">480 pairs</div>
+            </div>
+            <div class="milestone-item">
+              <div class="milestone-badge">Teachers &amp; Families</div>
+              <div class="milestone-label">Community Potential</div>
+              <div class="milestone-value">500–600+ pairs</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Drive Status -->
+          <div class="meter-status-bar">
+            <span class="status-live-indicator">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Drive Status: <strong id="drive-status-text">Active Now</strong></span>
+            </span>
+            <span class="status-divider" aria-hidden="true">•</span>
+            <span id="last-updated-text" class="status-updated">Updated every 3–4 days</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE PROBLEM & WHY THIS MATTERS -->
+    <section class="section section-alt" id="why">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">The Two-Sided Problem</span>
+          <h2 class="section-title">Why Your Drawer Holds Someone Else's Clarity</h2>
+          <p class="section-lead">
+            Clear sight shouldn't depend on income — and usable frames shouldn't sit forgotten in drawers.
+          </p>
+        </div>
+
+        <!-- Two-Sided Problem Split -->
+        <div class="problem-grid">
+          <article class="problem-card problem-poverty">
+            <div class="problem-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="14" fill="#1E3A8A" fill-opacity="0.1" />
+                <path
+                  d="M6 16s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"
+                  stroke="#1E3A8A"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+                <circle cx="16" cy="16" r="2.8" fill="#1E3A8A" />
+              </svg>
+            </div>
+            <div>
+              <h3>Vision Poverty</h3>
+              <p>
+                Millions of people—including students struggling to read classroom boards and adults unable to work
+                safely—lack access to basic corrective eyewear simply because they cannot afford it.
+              </p>
+            </div>
+          </article>
+
+          <article class="problem-card problem-waste">
+            <div class="problem-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="14" fill="#F59E0B" fill-opacity="0.16" />
+                <path
+                  d="M9 12h14l-1.2 11a2 2 0 0 1-2 1.8h-7.6a2 2 0 0 1-2-1.8L9 12Z"
+                  stroke="#B45309"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+                <path d="M12.5 12V9.5a3.5 3.5 0 0 1 7 0V12" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <h3>Preventable Waste</h3>
+              <p>
+                Meanwhile, millions of functional eyeglasses sit forgotten in drawers after prescription changes and
+                eventually end up in landfills.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4 Crisp Impact Cards -->
+        <div class="impact-cards-grid">
+          <article class="impact-card">
+            <div class="impact-icon-box icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M4 9.5 14 5l10 4.5-10 4.5L4 9.5Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M8 12v6.2c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8V12"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path d="M24 10v7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Education</h3>
+            <p>Helps students see the board, read textbooks, and learn clearly every day in class.</p>
+          </article>
+
+          <article class="impact-card">
+            <div class="impact-icon-box icon-navy" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none">
+                <rect x="4" y="9" width="20" height="13" rx="2.5" stroke="currentColor" stroke-width="2" />
+                <path d="M10 9V6.8A1.8 1.8 0 0 1 11.8 5h4.4A1.8 1.8 0 0 1 18 6.8V9" stroke="currentColor" stroke-width="2" />
+                <path d="M4 14.5h20" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <h3>Employment &amp; Independence</h3>
+            <p>Restores workplace safety, livelihood opportunities, and everyday independence for adults.</p>
+          </article>
+
+          <article class="impact-card">
+            <div class="impact-icon-box icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M14 4.5a9.5 9.5 0 0 1 8.6 5.4M22.6 5.5v4.4h-4.4M14 23.5a9.5 9.5 0 0 1-8.6-5.4M5.4 22.5v-4.4h4.4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>Sustainability (Circular Economy)</h3>
+            <p>Extends the life of plastic and metal frames instead of sending them to landfills.</p>
+          </article>
+
+          <article class="impact-card">
+            <div class="impact-icon-box icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="2" />
+                <path
+                  d="M4.5 14h19M14 4.5c2.7 2.8 4 6 4 9.5s-1.3 6.7-4 9.5c-2.7-2.8-4-6-4-9.5s1.3-6.7 4-9.5Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <h3>Global Goals</h3>
+            <p>Directly supports UN Sustainable Development Goals <strong>#3</strong> (Good Health &amp; Well-being) and <strong>#10</strong> (Reduced Inequalities).</p>
+          </article>
+        </div>
+
+        <!-- Quick Interactive "Check Your Drawer" Micro-Interaction -->
+        <div class="drawer-check-card" id="drawer-check-card">
+          <div class="drawer-check-content">
+            <div class="drawer-badge">30-Second Drawer Check</div>
+            <h3>Do you have old glasses sitting at home?</h3>
+            <p>
+              Check bedside drawers, study desks, and old cases tonight—or send yourself a quick reminder before
+              tomorrow morning.
+            </p>
+          </div>
+
+          <div class="drawer-check-actions">
+            <button type="button" class="btn btn-teal" id="pledge-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Yes, I'll bring them!</span>
+            </button>
+
+            <a
+              href="#share"
+              class="btn btn-outline-dark"
+              id="whatsapp-remind-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Remind me on WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Revealed Response Panel -->
+          <div class="drawer-feedback" id="drawer-feedback" hidden>
+            <div class="drawer-feedback-header">
+              <strong>Awesome — you're in!</strong>
+              <span class="pledge-tag" id="pledge-status-tag">Personal pledge saved</span>
+            </div>
+            <ul class="drawer-checklist">
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" />
+                  <span>Check drawers &amp; old spectacle cases tonight</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" />
+                  <span>Pack prescription pairs, reading glasses, or sunglasses (cases optional)</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" />
+                  <span>Drop them in Box 1, 2, or 3 at school tomorrow morning</span>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS (4-STEP VISUAL PROCESS) -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">4-Step Journey</span>
+          <h2 class="section-title">How Your Glasses Reach Someone in Need</h2>
+          <p class="section-lead">
+            Every pair goes through careful sorting, sanitization, and professional medical matching—never random
+            distribution.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 24" fill="none">
+                  <circle cx="9.5" cy="13" r="6" stroke="#0D9488" stroke-width="2.4" />
+                  <circle cx="26.5" cy="13" r="6" stroke="#0D9488" stroke-width="2.4" />
+                  <path d="M15.5 12c1.5-1.5 3.5-1.5 5 0" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M3.5 12 6 5.5M32.5 12 30 5.5" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </span>
+            </div>
+            <h3>Bring Your Old Glasses</h3>
+            <p>Unused prescription eyeglasses (and sunglasses) sitting at home after prescription changes.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <rect x="5" y="10" width="18" height="13" rx="2" stroke="#1E3A8A" stroke-width="2.2" />
+                  <path d="M3.5 10h21M14 3.5v8m0 0-3-3m3 3 3-3" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+            <h3>Drop Them in the Box</h3>
+            <p>Place them in any Re-Spectable collection box right inside Podar International School.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path
+                    d="M14 4 22 7.2v6.2c0 5.1-3.4 9.2-8 10.6-4.6-1.4-8-5.5-8-10.6V7.2L14 4Z"
+                    stroke="#0D9488"
+                    stroke-width="2.2"
+                    stroke-linejoin="round"
+                  />
+                  <path d="m10.5 14 2.4 2.4 4.8-4.8" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+            <h3>Sort &amp; Sanitize</h3>
+            <p>Frames are sorted (usable vs. damaged) and sanitized with alcohol-based wipes before secure packaging.</p>
+          </li>
+
+          <li class="step-card step-card-featured">
+            <div class="step-top">
+              <span class="step-number">04</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <circle cx="14" cy="14" r="9.5" stroke="#0D9488" stroke-width="2.2" />
+                  <path d="M14 9.5v9M9.5 14h9" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+              </span>
+            </div>
+            <h3>Medical Matching at VHS Chennai</h3>
+            <p>
+              Glasses are shipped to the Eye Care Team at <strong>Voluntary Health Service (VHS) in Chennai</strong>,
+              where eye care professionals measure exact lens powers, conduct proper eye examinations, and match each
+              pair to a patient in need.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. WHERE TO DONATE AT PODAR INTERNATIONAL SCHOOL -->
+    <section class="section section-navy" id="drop-off">
+      <div class="container">
+        <div class="dropoff-header">
+          <span class="section-eyebrow eyebrow-light">School Drop-Off Guide</span>
+          <h2 class="section-title text-white">Where to Donate at Podar International School</h2>
+          <p class="section-lead text-slate">
+            Bring your old frames in your school bag tomorrow morning and drop them in any of our three campus boxes.
+          </p>
+        </div>
+
+        <div class="dropoff-layout">
+          <!-- Box Locations Grid (Rendered dynamically from DRIVE_CONFIG.boxLocations) -->
+          <div class="boxes-panel">
+            <div class="boxes-meta-row">
+              <div class="meta-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 21s7-5.7 7-11.5A7 7 0 0 0 5 9.5C5 15.3 12 21 12 21Z"
+                    stroke="#F59E0B"
+                    stroke-width="2"
+                  />
+                  <circle cx="12" cy="9.5" r="2.2" fill="#F59E0B" />
+                </svg>
+                <span><strong>School:</strong> Podar International School (Mumbai)</span>
+              </div>
+
+              <div class="meta-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2" stroke="#0D9488" stroke-width="2" />
+                  <path d="M8 3v4M16 3v4M3 10h18" stroke="#0D9488" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span><strong>Drive Dates:</strong> <span id="drive-dates-text">2-Week Campus Drive</span></span>
+              </div>
+            </div>
+
+            <div class="box-cards-grid" id="box-locations-grid">
+              <!-- Populated by app.js from DRIVE_CONFIG.boxLocations -->
+            </div>
+          </div>
+
+          <!-- What to Donate Card -->
+          <aside class="what-to-donate-card">
+            <h3>What to Donate</h3>
+            <ul class="donate-list">
+              <li>
+                <span class="check-badge" aria-hidden="true">✓</span>
+                <span><strong>Prescription Eyeglasses</strong> — adult &amp; child frames, reading glasses, bifocals</span>
+              </li>
+              <li>
+                <span class="check-badge" aria-hidden="true">✓</span>
+                <span><strong>Sunglasses</strong> — non-prescription and prescription sun protection</span>
+              </li>
+              <li>
+                <span class="check-badge" aria-hidden="true">✓</span>
+                <span><strong>Cases &amp; Cloths</strong> — helpful if you have them, completely optional</span>
+              </li>
+            </ul>
+
+            <div class="tip-box">
+              <strong>Good to know:</strong> Even frames with scratches or minor wear can be sorted and assessed. Don't
+              worry if you forgot the exact prescription power—VHS Chennai measures every lens!
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CREDIBILITY & WHO WE ARE -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Credibility &amp; Leadership</span>
+          <h2 class="section-title">Student-Led. Medically Verified.</h2>
+          <p class="section-lead">
+            Built for transparent impact from campus collection all the way to clinical eye care.
+          </p>
+        </div>
+
+        <div class="credibility-grid">
+          <article class="cred-card">
+            <div class="cred-kicker">National Network</div>
+            <h3>Active Across 9 Cities in India</h3>
+            <p>
+              <strong>Re-Spectable</strong> is a student-led initiative active in <strong>9 cities across India</strong>,
+              operating an online database connecting high-quality used glasses with those who need them most (founded
+              by <strong>Krshay</strong>, rooted in <em>Kids In Deed</em>).
+            </p>
+          </article>
+
+          <article class="cred-card cred-card-teal">
+            <div class="cred-kicker">Official Medical Partner</div>
+            <h3>Voluntary Health Service (VHS), Chennai</h3>
+            <p>
+              Ensuring every donated pair goes through <strong>professional eye care screening</strong> and proper
+              prescription matching—never random distribution.
+            </p>
+          </article>
+
+          <article class="cred-card">
+            <div class="cred-kicker">School Leadership</div>
+            <h3>Podar International School Chapter</h3>
+            <p>
+              Led at Podar International School by <strong>Om Jhamvar (IBDP1)</strong> as an official IB Diploma
+              Programme <strong>CAS (Creativity, Activity, Service)</strong> initiative, managed independently with zero
+              administrative burden on school staff.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SPREAD THE WORD / PARTICIPATE CTA -->
+    <section class="section share-section" id="share">
+      <div class="container">
+        <div class="share-banner">
+          <div class="share-banner-copy">
+            <span class="section-eyebrow eyebrow-amber">Spread the Word</span>
+            <h2>One pair sitting in your drawer = clear vision for someone in need.</h2>
+            <p>
+              Forward this link to your class WhatsApp group, family chat, or neighbors so even more unused glasses find
+              a second life.
+            </p>
+
+            <div class="share-cta-row">
+              <a
+                href="#"
+                class="btn btn-primary btn-lg"
+                id="whatsapp-share-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L4 20.5l1.2-3.9A8.5 8.5 0 1 1 20.5 11.8Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9.4 8.9c-.2-.4-.4-.4-.7-.4h-.6c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.1s.9 2.5 1 2.7c.2.2 1.8 2.8 4.4 3.8 2.2.8 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3l-1.7-.8c-.2-.1-.4-.1-.6.2l-.7.8c-.1.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.8Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>Share on WhatsApp</span>
+              </a>
+
+              <button type="button" class="btn btn-glass" id="copy-link-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span id="copy-link-label">Copy Page Link</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Organizer Contact Box -->
+          <div class="organizer-card">
+            <div class="organizer-badge">Organizer Contact</div>
+            <h3 id="organizer-name">Om Jhamvar</h3>
+            <p class="organizer-role" id="organizer-role">IBDP1 Student Lead • CAS Initiative</p>
+
+            <div class="organizer-links">
+              <a id="organizer-phone-link" href="tel:+919833767487" class="organizer-link">
+                <span class="org-link-label">Phone / WhatsApp</span>
+                <span class="org-link-val" id="organizer-phone-text">+91 98337 67487</span>
+              </a>
+
+              <a id="organizer-wa-chat" href="https://wa.me/919833767487" target="_blank" rel="noopener noreferrer" class="organizer-link">
+                <span class="org-link-label">Quick Message</span>
+                <span class="org-link-val">Message Om on WhatsApp →</span>
+              </a>
+
+              <a id="organizer-email-link" href="#" class="organizer-link" hidden>
+                <span class="org-link-label">Email</span>
+                <span class="org-link-val" id="organizer-email-text"></span>
+              </a>
+
+              <div id="organizer-ig-row" class="organizer-link" hidden>
+                <span class="org-link-label">Instagram</span>
+                <span class="org-link-val" id="organizer-ig-text"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">Project Re-Spectable • Podar International School Chapter</p>
+        <p class="footer-partner">In partnership with Voluntary Health Service (VHS), Chennai</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#top">Back to Top</a>
+        <a href="#impact">Impact</a>
+        <a href="#why">Why It Matters</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#drop-off">Drop Off</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
