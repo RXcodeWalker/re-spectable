@@ -7,7 +7,7 @@
 
   // --- 1. Hydrate Collection Meter & Config-Driven Sections ---
   const currentCount = Number(cfg.currentGlassesCount) || 0;
-  const goalCount = Math.max(1, Number(cfg.goalGlassesCount) || 300);
+  const goalCount = Math.max(1, Number(cfg.goalGlassesCount) || 50);
   const pct = Math.min(100, Math.round((currentCount / goalCount) * 100));
 
   const currentEl = document.getElementById("meter-current");
@@ -43,9 +43,9 @@
       encouragementEl.textContent = "Drive just launched — be among the first to drop a pair!";
     } else if (currentCount < goalCount) {
       const remaining = goalCount - currentCount;
-      encouragementEl.textContent = `${remaining} more pairs to hit our 25% school goal!`;
+      encouragementEl.textContent = `${remaining} more pairs to hit our ${goalCount}-pair goal!`;
     } else {
-      encouragementEl.textContent = "School goal reached! Pushing toward 480+ community pairs.";
+      encouragementEl.textContent = "Initial goal reached! Pushing toward 100 and 200+ pairs.";
     }
   }
 

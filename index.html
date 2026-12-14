@@ -13,9 +13,9 @@
 
     window.DRIVE_CONFIG = {
       currentGlassesCount: CURRENT_COUNT,
-      goalGlassesCount: 300,
-      moderateGoalCount: 480,
-      communityGoalRange: "500–600+",
+      goalGlassesCount: 50,
+      moderateGoalCount: 100,
+      communityGoalRange: "200+",
       studentBodySize: 1200,
       driveStatus: "Active Now",
       lastUpdated: "Updated every 3–4 days",
@@ -330,11 +330,11 @@
               <h2 class="meter-title">
                 <span id="meter-current" class="meter-count-num">0</span>
                 <span class="meter-slash">/</span>
-                <span id="meter-goal" class="meter-goal-num">300</span>
+                <span id="meter-goal" class="meter-goal-num">50</span>
                 <span class="meter-unit">Pairs Collected</span>
               </h2>
               <p class="meter-sublabel" id="meter-sublabel">
-                Our School Goal: 300+ Pairs — Just 25% of our 1,200 students donating 1 pair!
+                Milestone Goals: 50, 100, and 200+ Pairs — Every single pair helps restore clear vision!
               </p>
             </div>
 
@@ -351,35 +351,35 @@
               role="progressbar"
               id="meter-progressbar"
               aria-valuemin="0"
-              aria-valuemax="300"
+              aria-valuemax="50"
               aria-valuenow="0"
-              aria-label="Pairs of glasses collected toward the 300-pair school goal"
+              aria-label="Pairs of glasses collected toward the 50-pair school goal"
             >
               <div class="progress-fill" id="meter-progress-fill" style="width: 0%"></div>
             </div>
             <div class="progress-scale">
               <span>0 pairs</span>
               <span id="progress-encouragement">Every single pair counts — be among the first!</span>
-              <span id="meter-scale-max">300 pairs</span>
+              <span id="meter-scale-max">50 pairs</span>
             </div>
           </div>
 
           <!-- Secondary Milestone Breakdown -->
           <div class="milestones-grid" aria-label="Collection milestones">
             <div class="milestone-item milestone-primary">
-              <div class="milestone-badge">25% Participation</div>
-              <div class="milestone-label">Conservative Goal</div>
-              <div class="milestone-value">300 pairs</div>
+              <div class="milestone-badge">Milestone 1</div>
+              <div class="milestone-label">Initial Goal</div>
+              <div class="milestone-value">50 pairs</div>
             </div>
             <div class="milestone-item">
-              <div class="milestone-badge">40% Participation</div>
-              <div class="milestone-label">Moderate Goal</div>
-              <div class="milestone-value">480 pairs</div>
+              <div class="milestone-badge">Milestone 2</div>
+              <div class="milestone-label">Next Goal</div>
+              <div class="milestone-value">100 pairs</div>
             </div>
             <div class="milestone-item">
-              <div class="milestone-badge">Teachers &amp; Families</div>
-              <div class="milestone-label">Community Potential</div>
-              <div class="milestone-value">500–600+ pairs</div>
+              <div class="milestone-badge">Milestone 3</div>
+              <div class="milestone-label">Stretch Goal</div>
+              <div class="milestone-value">200+ pairs</div>
             </div>
           </div>
 
