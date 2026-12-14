@@ -1595,6 +1595,22 @@ input:focus-visible {
   color: var(--slate-700);
 }
 
+.cred-link-row {
+  margin-top: 12px;
+}
+
+.cred-link {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--teal-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cred-link:hover {
+  color: var(--teal-600);
+}
+
 /* ---------- 7. Share CTA & Organizer ---------- */
 .share-section {
   padding-top: 20px;
